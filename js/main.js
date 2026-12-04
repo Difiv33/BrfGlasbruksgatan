@@ -285,6 +285,17 @@
     });
   }
 
+  /* ---------- Karta laddas först vid klick (GDPR) ---------- */
+  $$("[data-load-map]").forEach((btn) => btn.addEventListener("click", () => {
+    const frame = btn.closest("[data-map-src]");
+    const ifr = document.createElement("iframe");
+    ifr.src = frame.dataset.mapSrc;
+    ifr.title = "Karta över Glasbruksgatan 2B i Limhamn";
+    ifr.referrerPolicy = "no-referrer-when-downgrade";
+    frame.innerHTML = "";
+    frame.appendChild(ifr);
+  }));
+
   /* ---------- Bilder som saknas: dölj snyggt ---------- */
   $$("img[data-optional]").forEach((im) => {
     const hide = () => { im.style.visibility = "hidden"; };

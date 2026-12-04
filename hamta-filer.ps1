@@ -1,4 +1,4 @@
-﻿# Hämtar bilder och PDF-dokument från den gamla WordPress-sidan
+﻿# Hämtar bilder, PDF-dokument och typsnitt från den gamla WordPress-sidan
 # och lägger dem i mapparna "bilder" och "dokument".
 # Kör en gång medan den gamla sidan fortfarande är online:
 #   Högerklicka på filen -> "Kör med PowerShell"
@@ -11,6 +11,7 @@ $root = $PSScriptRoot
 
 New-Item -ItemType Directory -Force -Path (Join-Path $root "bilder")   | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $root "dokument") | Out-Null
+New-Item -ItemType Directory -Force -Path (Join-Path $root "fonts")    | Out-Null
 
 $files = @(
   # Bilder
@@ -42,7 +43,12 @@ $files = @(
   @("$base/2024/12/akuta-handelser-10.pdf",          "dokument/akuta-handelser-10.pdf"),
 
   # Nyhet december 2024
-  @("$base/2024/12/Rekommendation-tatningslister-final.pdf", "dokument/Rekommendation-tatningslister-final.pdf")
+  @("$base/2024/12/Rekommendation-tatningslister-final.pdf", "dokument/Rekommendation-tatningslister-final.pdf"),
+
+  # Typsnitt (hämtas från Fontsource och läggs lokalt, så att besökare inte kontaktar Google)
+  @("https://cdn.jsdelivr.net/fontsource/fonts/fraunces:vf@latest/latin-wght-normal.woff2", "fonts/fraunces-latin-wght-normal.woff2"),
+  @("https://cdn.jsdelivr.net/fontsource/fonts/fraunces:vf@latest/latin-wght-italic.woff2", "fonts/fraunces-latin-wght-italic.woff2"),
+  @("https://cdn.jsdelivr.net/fontsource/fonts/manrope:vf@latest/latin-wght-normal.woff2",  "fonts/manrope-latin-wght-normal.woff2")
 )
 
 $ok = 0; $fail = 0
