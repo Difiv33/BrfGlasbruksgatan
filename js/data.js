@@ -108,7 +108,7 @@ window.BRF = {
     { title: "Startsida", url: "index.html", text: "välkommen bostadsrättsförening gamla limhamn malmö" },
     { title: "Nyheter", url: "nyheter.html", text: "nyheter information från styrelsen arkiv" },
     { title: "Nyinflyttad", url: "nyinflyttad.html", text: "ny medlem inflyttning välkomstbrev regler tvättstuga grill sopor ventilation brand akut internet tv" },
-    { title: "Stadgar", url: "stadgar.html", text: "stadgar regler föreningen" },
+    { title: "Stadgar", url: "stadgar.html", text: "stadgar regler föreningen förhandsgranska läsa" },
     { title: "Blanketter", url: "blanketter.html", text: "blanketter ansökan medlemskap andrahand uthyrning utträde renovering" },
     { title: "Om oss", url: "om-oss.html", text: "om föreningen fastigheten huset lägenheter styrelsen gula fasaden 1950-talet gård grill" },
     { title: "Galleri", url: "galleri.html", text: "bilder foton galleri" },
