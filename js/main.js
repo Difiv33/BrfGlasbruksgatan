@@ -306,12 +306,102 @@
   /* ---------- Årtal i sidfot ---------- */
   $$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 
-  /* ---------- Mjuk inglidning ---------- */
-  const revealEls = $$(".reveal");
+  /* ==========================================================
+     ANIMATIONER
+     ========================================================== */
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Dela upp rubriker i ord (behåller t.ex. <em> inuti)
+  const splitWords = (el) => {
+    let i = 0;
+    const walk = (node) => {
+      Array.from(node.childNodes).forEach((ch) => {
+        if (ch.nodeType === 3) {
+          const parts = ch.textContent.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          parts.forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+            const w = document.createElement("span"); w.className = "w";
+            const wi = document.createElement("span"); wi.className = "wi"; wi.textContent = part;
+            wi.style.setProperty("--i", i++);
+            w.appendChild(wi); frag.appendChild(w);
+          });
+          ch.replaceWith(frag);
+        } else if (ch.nodeType === 1 && !ch.classList.contains("w")) walk(ch);
+      });
+    };
+    walk(el);
+    el.classList.add("split-text");
+    el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
+  };
+  $$(".hero h1, .page-hero h1, .section-head h2, .split h2, .map-info h2, .contact-form-intro h2").forEach(splitWords);
+  const heroH1 = $(".hero h1");
+  if (heroH1) heroH1.style.setProperty("--d", "250ms");
+  $$(".page-hero h1").forEach((h) => h.style.setProperty("--d", "150ms"));
+
+  // Förskjutning för element i samma rutnät
+  $$(".quick-grid, .news-grid, .form-grid, .contact-grid, .howto, .facts ul, .distance-list").forEach((grid) => {
+    Array.from(grid.children).forEach((c, idx) => c.style.setProperty("--stagger", idx * 90 + "ms"));
+  });
+  $$(".facts li").forEach((li) => li.classList.add("reveal-facts"));
+
+  // Räkna upp siffror
+  const countUp = (el) => {
+    const m = el.textContent.match(/^(\d+)(.*)$/);
+    if (!m || reduce) return;
+    const end = +m[1], suffix = m[2], start = end > 1000 ? end - 75 : 0, dur = 1600, t0 = performance.now();
+    const tick = (t) => {
+      const p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = Math.round(start + (end - start) * e) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  // Gemensam observatör: lägger till .in när något syns
+  const targets = $$(".reveal, .split-text, .eyebrow, .reveal-facts");
+  const show = (el) => {
+    el.classList.add("in");
+    if (el.classList.contains("reveal-facts")) { const st = $("strong", el); if (st) setTimeout(() => countUp(st), parseInt(getComputedStyle(el).getPropertyValue("--stagger")) || 0); }
+  };
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    revealEls.forEach((el) => io.observe(el));
-  } else revealEls.forEach((el) => el.classList.add("in"));
+      entries.forEach((en) => { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -10% 0px" });
+    targets.forEach((el) => io.observe(el));
+  } else targets.forEach(show);
+  // Rubriker högst upp visas direkt när sidan laddats
+  requestAnimationFrame(() => $$(".hero h1, .page-hero h1").forEach((h) => h.classList.add("in")));
+
+  // Läsförlopp överst + parallax på startbilden
+  const bar = document.createElement("div");
+  bar.className = "scroll-progress";
+  document.body.appendChild(bar);
+  const heroMedia = $(".hero-media");
+  const heroContent = $(".hero-content");
+  let ticking = false;
+  const onScrollFx = () => {
+    const y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    if (heroMedia && !reduce && y < innerHeight * 1.2) {
+      heroMedia.style.transform = `translate3d(0, ${y * 0.35}px, 0)`;
+      heroContent.style.transform = `translate3d(0, ${y * 0.12}px, 0)`;
+      heroContent.style.opacity = String(Math.max(0, 1 - y / (innerHeight * 0.75)));
+    }
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(onScrollFx); ticking = true; } }, { passive: true });
+  onScrollFx();
+
+  // Ljuskägla som följer muspekaren
+  if (window.matchMedia("(hover: hover)").matches) {
+    document.addEventListener("pointermove", (e) => {
+      const card = e.target.closest(".quick-card, .news-card, .form-card, .contact-card, .doc");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", e.clientX - r.left + "px");
+      card.style.setProperty("--my", e.clientY - r.top + "px");
+    }, { passive: true });
+  }
 })();
