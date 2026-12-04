@@ -1,0 +1,118 @@
+/* ==========================================================
+   INNEHÅLL – här uppdaterar du nyheter och dokument.
+   Nyheterna visas automatiskt på startsidan (de 3 senaste)
+   och på sidan Nyheter. Nyast först i listan.
+
+   Så lägger du till en nyhet:
+   1. Kopiera ett av blocken { ... } nedan och klistra in överst i listan.
+   2. Ändra id (unikt, inga mellanslag), datum (ÅÅÅÅ-MM-DD), rubrik,
+      ingress (kort sammanfattning) och text (stycken i en lista).
+   ========================================================== */
+
+window.BRF = {
+  news: [
+    {
+      id: "varen-nalkas-2026",
+      date: "2026-03-12",
+      title: "Våren nalkas och lite nyheter på hemsidan",
+      excerpt: "Våren är på väg och på hemsidan finns nu föreningens stadgar samlade under en egen menyflik.",
+      body: [
+        "Hej! Nu nalkas våren för fullt och vi ser fram emot en varm och härlig vår tillsammans med er.",
+        "På hemsidan finns nu en ny flik, <a href=\"stadgar.html\">Stadgar</a>, där du snabbt hittar föreningens stadgar. Vi rekommenderar att alla läser igenom dem minst en gång – de innehåller mycket nyttig information om vad som gäller i föreningen."
+      ],
+      author: "Styrelsen"
+    },
+    {
+      id: "element-och-tatningslister",
+      date: "2024-12-18",
+      title: "God jul samt information gällande element och tätningslister",
+      excerpt: "Informationen om element och tätningslister som delades ut i veckan finns nu även här på hemsidan.",
+      body: [
+        "Tidigare i veckan fick alla ett papper med information om elementen samt tätningslister. Informationen finns även att läsa här: <a href=\"dokument/Rekommendation-tatningslister-final.pdf\" target=\"_blank\" rel=\"noopener\">Rekommendation tätningslister (PDF)</a>.",
+        "Vi i styrelsen önskar er alla en god jul och ett gott nytt år!"
+      ],
+      author: "Styrelsen"
+    },
+    {
+      id: "blanketter-pa-hemsidan",
+      date: "2024-09-26",
+      title: "Nu finns det blanketter att hämta direkt från hemsidan",
+      excerpt: "Under fliken Blanketter kan du ladda ner, fylla i och spara föreningens blanketter.",
+      body: [
+        "Nu kan du hämta föreningens blanketter direkt från hemsidan under fliken <a href=\"blanketter.html\">Blanketter</a>.",
+        "Blanketterna går att fylla i digitalt och spara som PDF. Skriv sedan ut den ifyllda blanketten och lägg den i styrelsens brevlåda i entrén mot Glasbruksgatan 2B."
+      ],
+      author: "Styrelsen"
+    },
+    {
+      id: "hemsidan-uppdateras",
+      date: "2024-09-06",
+      title: "Hemsidan uppdateras för fullt",
+      excerpt: "Vi arbetar med att göra hemsidan så bra och användarvänlig som möjligt.",
+      body: [
+        "Hemsidan uppdateras just nu för fullt så att den ska bli så bra och användarvänlig som möjligt.",
+        "Har du synpunkter eller förslag på vad som borde finnas här? Hör gärna av dig till styrelsen på <a href=\"mailto:styrelsen@brfglasbruksgatan.se\">styrelsen@brfglasbruksgatan.se</a>."
+      ],
+      author: "Styrelsen"
+    },
+    {
+      id: "kameraovervakning-kallarforrad",
+      date: "2024-08-26",
+      title: "Kameraövervakning i källarförråd",
+      excerpt: "Som beslutades på årsstämman är nu kameror installerade i källarförråden för ökad trygghet.",
+      body: [
+        "Som meddelades på årsstämman har vi nu kopplat in kameror i källarförråden. Syftet är att öka säkerheten i fastigheten så att alla kan känna sig trygga med att förvara sina saker där.",
+        "Installationen är utförd av Bravida, som är behörig installatör, och kameraövervakningen följer gällande integritetsregler och GDPR.",
+        "Har du frågor är du välkommen att mejla styrelsen på <a href=\"mailto:styrelsen@brfglasbruksgatan.se\">styrelsen@brfglasbruksgatan.se</a>."
+      ],
+      author: "Styrelsen"
+    },
+    {
+      id: "valkommen",
+      date: "2024-02-18",
+      title: "Välkommen till BRF Glasbruksgatan i Limhamns officiella hemsida",
+      excerpt: "Här hittar du nyheter och annan nyttig information om föreningen.",
+      body: [
+        "Hej och välkommen till vår officiella hemsida. Här kommer du att hitta nyheter och annan nyttig information.",
+        "Nyheter publiceras när det finns något som kan vara av intresse för boende i föreningen eller för dig som funderar på att köpa en lägenhet hos oss."
+      ],
+      author: "Styrelsen"
+    }
+  ],
+
+  /* Dokument för nyinflyttade (sidan Nyinflyttad) */
+  newcomerDocs: [
+    { title: "Välkomstbrev till medlemmar", desc: "Bra att veta som ny medlem i föreningen.", file: "dokument/Valkomstbrev-hemsida-1.pdf" },
+    { title: "Information internet/tv", desc: "Uppkoppling, bredband och tv i lägenheten.", file: "dokument/internet-tv-info-2.pdf" },
+    { title: "Brandskyddsregler", desc: "Så förebygger vi brand och agerar om det brinner.", file: "dokument/brandskyddsregler-3.pdf" },
+    { title: "Regler tvättstuga/torkrum", desc: "Bokning, städning och ordningsregler.", file: "dokument/Regler-tvattstuga-5.pdf" },
+    { title: "Användning av föreningens grill", desc: "Regler för grillplatsen på gården.", file: "dokument/Anvandning-av-grill-4.pdf" },
+    { title: "Information fastighetens ventilation", desc: "Hur ventilationen fungerar och vad du ska tänka på.", file: "dokument/information-ventilation-6.pdf" },
+    { title: "Info vid renovering av lägenhet", desc: "Vad som kräver tillstånd och hur du går tillväga.", file: "dokument/renovering-av-lagenhet-7.pdf" },
+    { title: "Skötselråd efter relining", desc: "Så sköter du avloppen efter reliningen.", file: "dokument/skotselrad-relining-8.pdf" },
+    { title: "Sophantering", desc: "Sortering och var soporna ska lämnas.", file: "dokument/sophantering-9.pdf" },
+    { title: "Vid akuta händelser", desc: "Vem du kontaktar vid vattenläcka, stopp, inbrott m.m.", file: "dokument/akuta-handelser-10.pdf" }
+  ],
+
+  /* Blanketter (sidan Blanketter) */
+  forms: [
+    { tag: "Medlemskap", title: "Ansökan om medlemskap", desc: "För dig som köpt en bostadsrätt i föreningen och ska ansöka om medlemskap.", file: "dokument/Ansokan-om-medlemskap.pdf" },
+    { tag: "Andrahand", title: "Ansökan om andrahandsuthyrning", desc: "Andrahandsuthyrning måste godkännas av styrelsen i förväg.", file: "dokument/Andrahandsuthyrningsblankett.pdf" },
+    { tag: "Andrahand", title: "Avsluta andrahandsuthyrning i förtid", desc: "Används om en godkänd andrahandsuthyrning ska avslutas tidigare än planerat.", file: "dokument/Avsluta-andrahandsuthyrning-i-fortid.pdf" },
+    { tag: "Medlemskap", title: "Ansökan om utträde", desc: "För dig som säljer din bostadsrätt och lämnar föreningen.", file: "dokument/Ansokan-om-uttrade.pdf" },
+    { tag: "Renovering", title: "Ansökan om renovering", desc: "Ansök om godkännande innan du renoverar. Lämna i styrelsens brevlåda eller skanna och mejla till styrelsen.", file: "dokument/Ansokan-om-renovering-1.pdf" }
+  ],
+
+  /* Sidor som ska gå att söka efter */
+  pages: [
+    { title: "Startsida", url: "index.html", text: "välkommen bostadsrättsförening gamla limhamn malmö" },
+    { title: "Nyheter", url: "nyheter.html", text: "nyheter information från styrelsen arkiv" },
+    { title: "Nyinflyttad", url: "nyinflyttad.html", text: "ny medlem inflyttning välkomstbrev regler tvättstuga grill sopor ventilation brand akut internet tv" },
+    { title: "Stadgar", url: "stadgar.html", text: "stadgar regler föreningen" },
+    { title: "Blanketter", url: "blanketter.html", text: "blanketter ansökan medlemskap andrahand uthyrning utträde renovering" },
+    { title: "Om oss", url: "om-oss.html", text: "om föreningen fastigheten huset lägenheter styrelsen gula fasaden 1950-talet gård grill" },
+    { title: "Galleri", url: "galleri.html", text: "bilder foton galleri" },
+    { title: "Kontakta oss", url: "kontakt.html", text: "kontakt kontaktformulär formulär meddelande mejl e-post styrelsen ordförande adress karta felanmälan" },
+    { title: "Integritetspolicy", url: "integritetspolicy.html", text: "integritet personuppgifter gdpr kakor cookies" }
+  ]
+};
