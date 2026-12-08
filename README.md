@@ -3,12 +3,10 @@
 Statisk hemsida (HTML, CSS och JavaScript) – ingen WordPress, ingen databas.
 Den kan läggas upp på vilket webbhotell som helst, eller gratis på GitHub Pages / Netlify.
 
-## Första gången
+## Ladda upp
 
-1. Kör `hamta-filer.ps1` (högerklicka → *Kör med PowerShell*) medan den gamla sidan är online.
-   Skriptet hämtar bilder till `bilder/` och PDF:er till `dokument/`.
-2. Öppna `index.html` i webbläsaren och kontrollera att allt ser rätt ut.
-3. Ladda upp hela mappen (utom `.git`, `README.md` och `hamta-filer.ps1`) till webbhotellet.
+Ladda upp allt i mappen till webbhotellet (one.com), **utom** `.git` och `README.md`.
+Glöm inte den dolda filen `.htaccess` – den sköter https, felsidan och omdirigeringar från gamla WordPress-adresser.
 
 ## Struktur
 
@@ -26,7 +24,9 @@ Den kan läggas upp på vilket webbhotell som helst, eller gratis på GitHub Pag
 | `css/style.css` | All design (färger överst i filen) |
 | `js/data.js` | **Nyheter, dokument och blanketter – här uppdaterar du innehållet** |
 | `js/main.js` | Meny, sök, galleri m.m. |
-| `bilder/`, `dokument/` | Bilder och PDF:er |
+| `bilder/`, `dokument/`, `fonts/` | Bilder, PDF:er och typsnitt |
+| `.htaccess` | Serverinställningar för one.com |
+| `404.html`, `robots.txt`, `sitemap.xml` | Felsida och filer för sökmotorer |
 
 ## Lägga till en nyhet
 
