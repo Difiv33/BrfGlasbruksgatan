@@ -530,6 +530,50 @@ p { margin: 0 0 1em; }
 .btn-outline-light:hover { background: rgba(255,255,255,.1); border-color: #fff; color: #fff; }
 @media (max-width: 560px) { .phm-box { grid-template-columns: 1fr; } }
 
+/* ---------- Felanmälan ---------- */
+.fault { margin-bottom: 3rem; scroll-margin-top: calc(var(--header-h) + 16px); }
+.fault-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+@media (max-width: 980px) { .fault-grid { grid-template-columns: 1fr; } }
+.fault-card { display: flex; flex-direction: column; gap: .2rem; padding: 1.8rem; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line); }
+.fault-card h3 { margin: .7rem 0 .3rem; font-size: 1.35rem; }
+.fault-card p { color: var(--ink-soft); font-size: .95rem; }
+.fault-card ul { margin: 0 0 1rem; padding-left: 1.1rem; color: var(--ink-soft); font-size: .93rem; }
+.fault-card li { margin-bottom: .25rem; }
+.fault-card .btn { align-self: flex-start; margin: .2rem 0 .8rem; }
+.fault-tag { align-self: flex-start; display: inline-flex; align-items: center; gap: .4rem; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: .35rem .7rem; border-radius: 999px; background: var(--sea-tint); color: var(--sea); }
+.fault-tag svg { width: 15px; height: 15px; }
+.fault-card.urgent { background: #fff6f3; border-color: #f2cfc4; }
+.fault-card.urgent .fault-tag { background: #b2442a; color: #fff; }
+.fault-card.own .fault-tag { background: #fdf3dc; color: var(--ochre-deep); }
+.fault-phone { display: flex; align-items: center; gap: .9rem; margin: .4rem 0 .9rem; padding: 1rem 1.1rem; border-radius: 16px; background: #b2442a; color: #fff; text-decoration: none; transition: background .2s, transform .15s; }
+.fault-phone:hover { background: #943720; color: #fff; transform: translateY(-2px); }
+.fault-phone svg { width: 28px; height: 28px; flex: none; }
+.fault-phone span { display: flex; flex-direction: column; font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; line-height: 1.1; }
+.fault-phone small { font-family: var(--font-body); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.fault-note { font-size: .88rem !important; margin: 0; }
+.fault-board { display: flex; flex-direction: column; gap: .2rem; margin: 0 0 .9rem; padding: .9rem 1rem; border-radius: 14px; background: #fff; border: 1px solid #f2cfc4; font-size: .92rem; }
+.fault-board span { color: var(--ink-soft); margin-bottom: .3rem; }
+.fault-board a { font-weight: 700; color: #943720; word-break: break-word; }
+.fault-more { margin-top: 1.1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); padding: 0 1.4rem; }
+.fault-more summary { cursor: pointer; padding: 1.1rem 0; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.fault-more summary::-webkit-details-marker { display: none; }
+.fault-more summary::after { content: "+"; font-size: 1.4rem; font-weight: 400; color: var(--ink-soft); transition: transform .2s; }
+.fault-more[open] summary::after { transform: rotate(45deg); }
+.fault-list { list-style: none; margin: 0 0 1rem; padding: 0; }
+.fault-list li { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: .75rem 0; border-top: 1px solid var(--line); }
+.fault-list a { font-weight: 700; white-space: nowrap; }
+.fault-nums { color: var(--ink-soft); }
+.fault-more > .fault-note { padding-bottom: 1.1rem; }
+
+/* ---------- Styrelsen ---------- */
+.board { list-style: none; margin: 1.6rem 0 1.8rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .8rem; }
+.board li { display: flex; align-items: center; gap: .9rem; padding: .9rem 1rem; border-radius: 16px; background: var(--sand); border: 1px solid var(--line); transition: transform .2s, box-shadow .2s; }
+.board li:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.board-avatar { width: 46px; height: 46px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--sea); color: #fff; font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; }
+.board li:first-child .board-avatar { background: var(--ochre); color: var(--ink); }
+.board strong { display: block; font-size: 1.02rem; line-height: 1.2; }
+.board small { color: var(--ink-soft); font-size: .86rem; }
+
 /* ---------- Search ---------- */
 .search-dialog { position: fixed; inset: 0; z-index: 250; display: none; background: rgba(18, 30, 36, .55); backdrop-filter: blur(4px); padding: 10vh 1rem 2rem; }
 .search-dialog.open { display: block; }

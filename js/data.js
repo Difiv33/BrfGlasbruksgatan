@@ -110,8 +110,9 @@ window.BRF = {
     { title: "Nyinflyttad", url: "nyinflyttad.html", text: "ny medlem inflyttning välkomstbrev regler tvättstuga grill sopor ventilation brand akut internet tv" },
     { title: "Stadgar", url: "stadgar.html", text: "stadgar regler föreningen förhandsgranska läsa" },
     { title: "Blanketter", url: "blanketter.html", text: "blanketter ansökan medlemskap andrahand uthyrning utträde renovering" },
-    { title: "Om oss", url: "om-oss.html", text: "om föreningen fastigheten huset lägenheter styrelsen gula fasaden 1950-talet gård grill" },
+    { title: "Om oss", url: "om-oss.html", text: "om föreningen fastigheten huset lägenheter styrelsen ordförande vice ordförande kassör sekreterare alexander cecilia milana gula fasaden 1950-talet gård grill" },
     { title: "Galleri", url: "galleri.html", text: "bilder foton galleri" },
+    { title: "Felanmälan", url: "kontakt.html#felanmalan", text: "felanmälan fel trasig akut jour vattenläcka stopp avlopp ström bredablick förvaltare ansvar underhåll rörmokare elektriker låssmed" },
     { title: "Kontakta oss", url: "kontakt.html", text: "kontakt kontaktformulär formulär meddelande mejl e-post styrelsen ordförande adress karta felanmälan" },
     { title: "Mina sidor – PHM Digital (logga in)", url: "https://phmdigital.se/", text: "logga in inloggning bankid mina sidor phm digital avi avier förvaltare app", ext: true },
     { title: "Integritetspolicy", url: "integritetspolicy.html", text: "integritet personuppgifter gdpr kakor cookies" }
