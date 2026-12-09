@@ -1,0 +1,52 @@
+# Publicerar hemsidan till one.com via SFTP varje gång något pushas till main.
+# Inloggningsuppgifterna ligger som hemliga variabler (Secrets) i GitHub:
+#   Settings → Secrets and variables → Actions
+#     SFTP_HOST      – värdnamnet från one.com (SSH & SFTP i kontrollpanelen)
+#     SFTP_USER      – användarnamnet (oftast domännamnet)
+#     SFTP_PASSWORD  – SFTP-lösenordet
+#     SFTP_DIR       – (valfri) mappen sidan ska ligga i, standard /www
+
+name: Publicera till one.com
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-onecom
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hämta koden
+        uses: actions/checkout@v4
+
+      - name: Installera lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Ladda upp till one.com
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_DIR: ${{ secrets.SFTP_DIR || '/www' }}
+        run: |
+          if [ -z "$SFTP_HOST" ] || [ -z "$SFTP_USER" ] || [ -z "$LFTP_PASSWORD" ]; then
+            echo "::error::SFTP_HOST, SFTP_USER eller SFTP_PASSWORD saknas under Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+          lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" -e "
+            set sftp:auto-confirm yes;
+            set net:max-retries 3;
+            set net:timeout 30;
+            mirror --reverse --verbose --parallel=4 \
+              --exclude-glob .git* \
+              --exclude .github/ \
+              --exclude README.md \
+              ./ $SFTP_DIR;
+            bye
+          "
+          echo "Klart! Hemsidan är publicerad på one.com."
