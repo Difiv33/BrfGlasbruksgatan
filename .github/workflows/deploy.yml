@@ -55,7 +55,9 @@ jobs:
               WR=$($LFTP -e "$SETUP cls -1 webroots/; bye" | sed 's:^webroots/::; s:[/@]*$::' | grep -v '^$')
               echo "$WR"
               COUNT=$(echo "$WR" | grep -c .)
-              if [ "$COUNT" = "1" ]; then
+              if echo "$WR" | grep -qx "www"; then
+                SFTP_DIR="webroots/www"
+              elif [ "$COUNT" = "1" ]; then
                 SFTP_DIR="webroots/$WR"
               else
                 echo "::error::Flera mappar i webroots. Lägg in rätt mapp (t.ex. webroots/NAMN) som secret SFTP_DIR."

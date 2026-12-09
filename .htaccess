@@ -2,6 +2,13 @@
 # BRF Glasbruksgatan i Limhamn – serverinställningar (one.com / Apache)
 # ==========================================================
 
+# ---------- one.com: blockera PHP när webbplatsen körs som statisk (från one.com) ----------
+<If " %{ENV:G1_RUNTIME} == 'static' ">
+    <If " %{REQUEST_FILENAME} =~ /.*\.php$/ ">
+        Require all denied
+    </If>
+</If>
+
 AddDefaultCharset UTF-8
 Options -Indexes
 
