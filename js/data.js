@@ -113,6 +113,7 @@ window.BRF = {
     { title: "Om oss", url: "om-oss.html", text: "om föreningen fastigheten huset lägenheter styrelsen gula fasaden 1950-talet gård grill" },
     { title: "Galleri", url: "galleri.html", text: "bilder foton galleri" },
     { title: "Kontakta oss", url: "kontakt.html", text: "kontakt kontaktformulär formulär meddelande mejl e-post styrelsen ordförande adress karta felanmälan" },
+    { title: "Mina sidor – PHM Digital (logga in)", url: "https://phmdigital.se/", text: "logga in inloggning bankid mina sidor phm digital avi avier förvaltare app", ext: true },
     { title: "Integritetspolicy", url: "integritetspolicy.html", text: "integritet personuppgifter gdpr kakor cookies" }
   ]
 };

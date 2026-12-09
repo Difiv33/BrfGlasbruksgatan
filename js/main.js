@@ -140,7 +140,7 @@
 
   /* ---------- Sök ---------- */
   const index = [
-    ...data.pages.map((p) => ({ type: "Sida", title: p.title, url: p.url, text: p.text, snip: "" })),
+    ...data.pages.map((p) => ({ type: "Sida", title: p.title, url: p.url, text: p.text, snip: "", ext: p.ext })),
     ...data.news.map((n) => ({ type: "Nyhet · " + fmtDate(n.date), title: n.title, url: "nyheter.html#" + n.id, text: strip(n.body.join(" ")), snip: n.excerpt })),
     ...data.newcomerDocs.map((d) => ({ type: "Dokument", title: d.title, url: d.file, text: d.desc, snip: d.desc, ext: true })),
     ...data.forms.map((f) => ({ type: "Blankett", title: f.title, url: f.file, text: f.desc + " " + f.tag, snip: f.desc, ext: true })),
