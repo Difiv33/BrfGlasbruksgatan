@@ -119,7 +119,7 @@ window.BRF = {
 
   /* Sidor som ska gå att söka efter */
   pages: [
-    { title: "Startsida", url: "index.html", text: "välkommen bostadsrättsförening gamla limhamn malmö" },
+    { title: "Startsida", url: "/", text: "välkommen bostadsrättsförening gamla limhamn malmö" },
     { title: "Nyheter", url: "nyheter.html", text: "nyheter information från styrelsen arkiv" },
     { title: "Nyinflyttad", url: "nyinflyttad.html", text: "ny medlem inflyttning välkomstbrev regler tvättstuga grill sopor ventilation brand akut internet tv" },
     { title: "Stadgar", url: "stadgar.html", text: "stadgar regler föreningen förhandsgranska läsa" },

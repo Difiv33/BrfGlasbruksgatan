@@ -27,32 +27,36 @@ RewriteRule ^ https://brfglasbruksgatan.se%{REQUEST_URI} [R=301,L]
 RewriteCond %{HTTP_HOST} ^www\.brfglasbruksgatan\.se$ [NC]
 RewriteRule ^ https://brfglasbruksgatan.se%{REQUEST_URI} [R=301,L]
 
+# ---------- /index.html visas alltid som bara / ----------
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ / [R=301,L]
+
 # ---------- Skydda filer som inte ska vara publika ----------
 RewriteRule (^|/)\.git(/|$) - [F,L]
 RewriteRule ^(hamta-filer\.(ps1|bat)|README\.md)$ - [F,L]
 
 # ---------- Gamla WordPress-sidor -> nya sidor ----------
-RewriteRule ^nyheter/?$                 /nyheter.html           [R=301,L]
-RewriteRule ^nyinflyttad/?$             /nyinflyttad.html       [R=301,L]
-RewriteRule ^stadgar/?$                 /stadgar.html           [R=301,L]
-RewriteRule ^blanketter/?$              /blanketter.html        [R=301,L]
-RewriteRule ^om-oss/?$                  /om-oss.html            [R=301,L]
-RewriteRule ^galleri/?$                 /galleri.html           [R=301,L]
-RewriteRule ^kontakta-oss/?$            /kontakt.html           [R=301,L]
-RewriteRule ^kontakt/?$                 /kontakt.html           [R=301,L]
-RewriteRule ^integritetspolicy/?$       /integritetspolicy.html [R=301,L]
-RewriteRule ^(feed|comments/feed)/?$    /nyheter.html           [R=301,L]
-RewriteRule ^(category|tag|author)/.*$  /nyheter.html           [R=301,L]
-RewriteRule ^(\d{4})(/\d{2})?/?$        /nyheter.html           [R=301,L]
+RewriteRule ^nyheter/$                  /nyheter                [R=301,L]
+RewriteRule ^nyinflyttad/$              /nyinflyttad            [R=301,L]
+RewriteRule ^stadgar/$                  /stadgar                [R=301,L]
+RewriteRule ^blanketter/$               /blanketter             [R=301,L]
+RewriteRule ^om-oss/$                   /om-oss                 [R=301,L]
+RewriteRule ^galleri/$                  /galleri                [R=301,L]
+RewriteRule ^kontakta-oss/?$            /kontakt                [R=301,L]
+RewriteRule ^kontakt/$                  /kontakt                [R=301,L]
+RewriteRule ^integritetspolicy/$        /integritetspolicy      [R=301,L]
+RewriteRule ^(feed|comments/feed)/?$    /nyheter           [R=301,L]
+RewriteRule ^(category|tag|author)/.*$  /nyheter           [R=301,L]
+RewriteRule ^(\d{4})(/\d{2})?/?$        /nyheter           [R=301,L]
 
 # ---------- Gamla nyhetsinlägg -> rätt nyhet på nyhetssidan ----------
-RewriteRule ^2026/03/12/varen-nalkas-och-lite-nyheter-pa-hemsidan/?$             /nyheter.html#varen-nalkas-2026            [R=301,NE,L]
-RewriteRule ^2024/12/18/information-gallande-element-och-tatningslister/?$       /nyheter.html#element-och-tatningslister   [R=301,NE,L]
-RewriteRule ^2024/09/26/nu-finns-det-blanketter-att-hamta-direkt-fran-var-hemsida/?$ /nyheter.html#blanketter-pa-hemsidan  [R=301,NE,L]
-RewriteRule ^2024/09/06/hemsidan-uppdateras-for-fullt/?$                         /nyheter.html#hemsidan-uppdateras          [R=301,NE,L]
-RewriteRule ^2024/08/26/kameraovervakning-i-kallarforrad/?$                      /nyheter.html#kameraovervakning-kallarforrad [R=301,NE,L]
-RewriteRule ^2024/02/18/inlagg1/?$                                               /nyheter.html#valkommen                    [R=301,NE,L]
-RewriteRule ^\d{4}/\d{2}/\d{2}/[^/]+/?$                                          /nyheter.html                              [R=301,L]
+RewriteRule ^2026/03/12/varen-nalkas-och-lite-nyheter-pa-hemsidan/?$             /nyheter#varen-nalkas-2026            [R=301,NE,L]
+RewriteRule ^2024/12/18/information-gallande-element-och-tatningslister/?$       /nyheter#element-och-tatningslister   [R=301,NE,L]
+RewriteRule ^2024/09/26/nu-finns-det-blanketter-att-hamta-direkt-fran-var-hemsida/?$ /nyheter#blanketter-pa-hemsidan  [R=301,NE,L]
+RewriteRule ^2024/09/06/hemsidan-uppdateras-for-fullt/?$                         /nyheter#hemsidan-uppdateras          [R=301,NE,L]
+RewriteRule ^2024/08/26/kameraovervakning-i-kallarforrad/?$                      /nyheter#kameraovervakning-kallarforrad [R=301,NE,L]
+RewriteRule ^2024/02/18/inlagg1/?$                                               /nyheter#valkommen                    [R=301,NE,L]
+RewriteRule ^\d{4}/\d{2}/\d{2}/[^/]+/?$                                          /nyheter                              [R=301,L]
 
 # ---------- Gamla filer i wp-content -> nya mappar ----------
 RewriteRule ^wp-content/uploads/\d{4}/\d{2}/header-scaled[^/]*\.jpg$   /bilder/header.jpg    [R=301,L]
@@ -62,13 +66,26 @@ RewriteRule ^wp-content/uploads/\d{4}/\d{2}/2(-[^/]*)?\.jpg$           /bilder/g
 # PDF:er har samma filnamn som förut
 RewriteCond %{DOCUMENT_ROOT}/dokument/$1 -f
 RewriteRule ^wp-content/uploads/\d{4}/\d{2}/([^/]+\.pdf)$              /dokument/$1          [R=301,L]
-RewriteRule ^wp-content/uploads/.*\.pdf$                               /nyinflyttad.html     [R=302,L]
+RewriteRule ^wp-content/uploads/.*\.pdf$                               /nyinflyttad          [R=302,L]
 
 # ---------- Övriga WordPress-adresser ----------
 RewriteRule ^(wp-admin|wp-login\.php|wp-json|xmlrpc\.php)(/.*)?$ / [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)p=\d+ [OR]
 RewriteCond %{QUERY_STRING} (^|&)page_id=\d+
 RewriteRule ^$ /? [R=301,L]
+# ---------- Snygga adresser: /kontakt i stället för /kontakt.html ----------
+# a) /sida.html -> /sida (syns i adressfältet)
+RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L,NE]
+# b) /sida/ -> /sida (avslutande snedstreck tas bort)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([^/.]+)/$ /$1 [R=301,L]
+# c) /sida visar sida.html (internt, adressen ändras inte)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([^/.]+)$ /$1.html [L]
 </IfModule>
 
 # ---------- Snabbare sida: komprimering och cache ----------
