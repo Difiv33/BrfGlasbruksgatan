@@ -28,6 +28,31 @@ Glöm inte den dolda filen `.htaccess` – den sköter https, felsidan och omdir
 | `.htaccess` | Serverinställningar för one.com |
 | `404.html`, `robots.txt`, `sitemap.xml` | Felsida och filer för sökmotorer |
 
+## Varning: CSP-hashen i `.htaccess`
+
+Alla sidor har i `<head>` raden
+
+```html
+<script>document.documentElement.classList.add('js')</script>
+```
+
+Säkerhetsinställningen (CSP) i `.htaccess` tillåter bara just den raden, via en
+sha256-hash (`'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='` i `script-src`).
+Ändras så mycket som ett tecken mellan `<script>` och `</script>` blockerar webbläsaren
+skriptet utan något synligt fel, och animationer och liknande slutar fungera.
+
+Om raden måste ändras:
+
+1. Ändra raden likadant på **alla** sidor.
+2. Räkna om hashen av exakt texten mellan `<script>` och `</script>`, till exempel i Git Bash:
+   `printf %s "document.documentElement.classList.add('js')" | openssl dgst -sha256 -binary | base64`
+   eller i PowerShell:
+   `[Convert]::ToBase64String([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes("document.documentElement.classList.add('js')")))`
+3. Byt ut värdet efter `sha256-` i `.htaccess`.
+4. Kontrollera efter publicering att webbläsarens konsol (F12) inte visar några CSP-fel.
+
+HTML-kommentaren ovanför raden påverkar inte hashen, bara skriptets innehåll räknas.
+
 ## Lägga till en nyhet
 
 Öppna `js/data.js`, kopiera ett nyhetsblock och klistra in det **överst** i `news`-listan.

@@ -34,6 +34,7 @@ RewriteRule ^index\.html$ / [R=301,L]
 # ---------- Skydda filer som inte ska vara publika ----------
 RewriteRule (^|/)\.git(/|$) - [F,L]
 RewriteRule ^(hamta-filer\.(ps1|bat)|README\.md)$ - [F,L]
+RewriteRule ^Claude\soutputs(/|$) - [F,L]
 
 # ---------- Gamla WordPress-sidor -> nya sidor ----------
 RewriteRule ^nyheter/$                  /nyheter                [R=301,L]
