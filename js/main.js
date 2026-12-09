@@ -54,7 +54,7 @@
       <article class="post" id="${n.id}" data-month="${n.date.slice(0, 7)}">
         <div class="post-meta"><time datetime="${n.date}">${fmtDate(n.date)}</time><span>${esc(n.author || "Styrelsen")}</span></div>
         <h2>${esc(n.title)}</h2>
-        ${n.body.map((p) => `<p>${p}</p>`).join("")}
+        ${n.body.map((p) => /^\s*<(ul|ol)\b/i.test(p) ? p : `<p>${p}</p>`).join("")}
         <p class="signature">Med vänliga hälsningar,<br>${esc(n.author || "Styrelsen")}</p>
       </article>`).join("");
 

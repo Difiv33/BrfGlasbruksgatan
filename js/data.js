@@ -12,13 +12,27 @@
 window.BRF = {
   news: [
     {
+      id: "Ny-hemsida-moderniserad",
+      date: "2026-12-09",
+      title: "Välkommen till vår nya hemsida",
+      excerpt: "Hemsidan uppdateras i takt med att vi moderniserar föreningen.",
+      body: [
+        "Hej alla boende. I takt med att vi jobbar på att modernisera föreningen har nu hemsidan fått en rejäl uppgradering.",
+        "Här är några av nyheterna:",
+        "<ul><li><strong>Ny design</strong> som fungerar lika bra i mobilen som på datorn.</li><li><strong>Felanmälan på ett ställe.</strong> Under <a href=\"kontakt.html#felanmalan\">Kontakt</a> ser du direkt vad du gör vid akuta fel och vid fel som kan vänta, och vem som ansvarar för vad.</li><li><strong>Logga in på PHM Digital</strong> direkt från hemsidan med knappen <em>Logga in</em> uppe till höger.</li><li><strong>Kontaktformulär</strong> där du kan skicka frågor direkt till styrelsen.</li><li><strong>Uppdaterade dokument och regler</strong> under <a href=\"nyinflyttad.html\">Nyinflyttad</a>, med nytt och tydligare utseende.</li><li><strong>Stadgarna</strong> kan nu läsas direkt på hemsidan utan att laddas ner.</li><li><strong>Presentation av styrelsen</strong> under <a href=\"om-oss.html\">Om oss</a>.</li><li><strong>Sökfunktion</strong>, så att du snabbt hittar blanketter, regler och nyheter.</li></ul>",
+        "Har du synpunkter eller förslag på vad mer som borde finnas på hemsidan? Hör gärna av dig via <a href=\"kontakt.html#formular\">kontaktformuläret</a>."
+      ],
+      author: "Styrelsen"
+    },
+    {
       id: "varen-nalkas-2026",
       date: "2026-03-12",
       title: "Våren nalkas och lite nyheter på hemsidan",
       excerpt: "Våren är på väg och på hemsidan finns nu föreningens stadgar samlade under en egen menyflik.",
       body: [
         "Hej! Nu nalkas våren för fullt och vi ser fram emot en varm och härlig vår tillsammans med er.",
-        "På hemsidan finns nu en ny flik, <a href=\"stadgar.html\">Stadgar</a>, där du snabbt hittar föreningens stadgar. Vi rekommenderar att alla läser igenom dem minst en gång – de innehåller mycket nyttig information om vad som gäller i föreningen."
+        "På hemsidan finns nu en ny flik, <a href=\"stadgar.html\">Stadgar</a>, där du snabbt hittar föreningens stadgar.",
+        "Vi rekommenderar att alla läser igenom dem minst en gång – de innehåller mycket nyttig information om vad som gäller i föreningen."
       ],
       author: "Styrelsen"
     },
