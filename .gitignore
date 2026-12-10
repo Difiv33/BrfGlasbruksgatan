@@ -1,0 +1,22 @@
+# Hemligheter och lokala inställningar ska aldrig in i det publika repot
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*.kdbx
+credentials*
+secrets*
+sftp-config.json
+.vscode/sftp.json
+
+# Systemfiler och editorer
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+~$*
+*.tmp
