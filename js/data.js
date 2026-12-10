@@ -19,8 +19,8 @@ window.BRF = {
       body: [
         "Hej alla boende. I takt med att vi jobbar på att modernisera föreningen har nu hemsidan fått en rejäl uppgradering.",
         "Här är några av nyheterna:",
-        "<ul><li><strong>Ny design</strong> som fungerar lika bra i mobilen som på datorn.</li><li><strong>Felanmälan på ett ställe.</strong> Under <a href=\"kontakt.html#felanmalan\">Kontakt</a> ser du direkt vad du gör vid akuta fel och vid fel som kan vänta, och vem som ansvarar för vad.</li><li><strong>Logga in på PHM Digital</strong> direkt från hemsidan med knappen <em>Logga in</em> uppe till höger.</li><li><strong>Kontaktformulär</strong> där du kan skicka frågor direkt till styrelsen.</li><li><strong>Uppdaterade dokument och regler</strong> under <a href=\"nyinflyttad.html\">Nyinflyttad</a>, med nytt och tydligare utseende.</li><li><strong>Stadgarna</strong> kan nu läsas direkt på hemsidan utan att laddas ner.</li><li><strong>Presentation av styrelsen</strong> under <a href=\"om-oss.html\">Om oss</a>.</li><li><strong>Sökfunktion</strong>, så att du snabbt hittar blanketter, regler och nyheter.</li></ul>",
-        "Har du synpunkter eller förslag på vad mer som borde finnas på hemsidan? Hör gärna av dig via <a href=\"kontakt.html#formular\">kontaktformuläret</a>."
+        "<ul><li><strong>Ny design</strong> som fungerar lika bra i mobilen som på datorn.</li><li><strong>Felanmälan på ett ställe.</strong> Under <a href=\"/kontakt#felanmalan\">Kontakt</a> ser du direkt vad du gör vid akuta fel och vid fel som kan vänta, och vem som ansvarar för vad.</li><li><strong>Logga in på PHM Digital</strong> direkt från hemsidan med knappen <em>Logga in</em> uppe till höger.</li><li><strong>Kontaktformulär</strong> där du kan skicka frågor direkt till styrelsen.</li><li><strong>Uppdaterade dokument och regler</strong> under <a href=\"/nyinflyttad\">Nyinflyttad</a>, med nytt och tydligare utseende.</li><li><strong>Stadgarna</strong> kan nu läsas direkt på hemsidan utan att laddas ner.</li><li><strong>Presentation av styrelsen</strong> under <a href=\"/om-oss\">Om oss</a>.</li><li><strong>Sökfunktion</strong>, så att du snabbt hittar blanketter, regler och nyheter.</li></ul>",
+        "Har du synpunkter eller förslag på vad mer som borde finnas på hemsidan? Hör gärna av dig via <a href=\"/kontakt#formular\">kontaktformuläret</a>."
       ],
       author: "Styrelsen"
     },
@@ -31,7 +31,7 @@ window.BRF = {
       excerpt: "Våren är på väg och på hemsidan finns nu föreningens stadgar samlade under en egen menyflik.",
       body: [
         "Hej! Nu nalkas våren för fullt och vi ser fram emot en varm och härlig vår tillsammans med er.",
-        "På hemsidan finns nu en ny flik, <a href=\"stadgar.html\">Stadgar</a>, där du snabbt hittar föreningens stadgar.",
+        "På hemsidan finns nu en ny flik, <a href=\"/stadgar\">Stadgar</a>, där du snabbt hittar föreningens stadgar.",
         "Vi rekommenderar att alla läser igenom dem minst en gång – de innehåller mycket nyttig information om vad som gäller i föreningen."
       ],
       author: "Styrelsen"
@@ -53,7 +53,7 @@ window.BRF = {
       title: "Nu finns det blanketter att hämta direkt från hemsidan",
       excerpt: "Under fliken Blanketter kan du ladda ner, fylla i och spara föreningens blanketter.",
       body: [
-        "Nu kan du hämta föreningens blanketter direkt från hemsidan under fliken <a href=\"blanketter.html\">Blanketter</a>.",
+        "Nu kan du hämta föreningens blanketter direkt från hemsidan under fliken <a href=\"/blanketter\">Blanketter</a>.",
         "Blanketterna går att fylla i digitalt och spara som PDF. Skriv sedan ut den ifyllda blanketten och lägg den i styrelsens brevlåda i entrén mot Glasbruksgatan 2B."
       ],
       author: "Styrelsen"
@@ -120,15 +120,15 @@ window.BRF = {
   /* Sidor som ska gå att söka efter */
   pages: [
     { title: "Startsida", url: "/", text: "välkommen bostadsrättsförening gamla limhamn malmö" },
-    { title: "Nyheter", url: "nyheter.html", text: "nyheter information från styrelsen arkiv" },
-    { title: "Nyinflyttad", url: "nyinflyttad.html", text: "ny medlem inflyttning välkomstbrev regler tvättstuga grill sopor ventilation brand akut internet tv" },
-    { title: "Stadgar", url: "stadgar.html", text: "stadgar regler föreningen förhandsgranska läsa" },
-    { title: "Blanketter", url: "blanketter.html", text: "blanketter ansökan medlemskap andrahand uthyrning utträde renovering" },
-    { title: "Om oss", url: "om-oss.html", text: "om föreningen fastigheten huset lägenheter styrelsen ordförande vice ordförande kassör sekreterare alexander cecilia milana gula fasaden 1950-talet gård grill" },
-    { title: "Galleri", url: "galleri.html", text: "bilder foton galleri" },
-    { title: "Felanmälan", url: "kontakt.html#felanmalan", text: "felanmälan fel trasig akut jour vattenläcka stopp avlopp ström bredablick förvaltare ansvar underhåll rörmokare elektriker låssmed" },
-    { title: "Kontakta oss", url: "kontakt.html", text: "kontakt kontaktformulär formulär meddelande mejl e-post styrelsen ordförande adress karta felanmälan" },
+    { title: "Nyheter", url: "/nyheter", text: "nyheter information från styrelsen arkiv" },
+    { title: "Nyinflyttad", url: "/nyinflyttad", text: "ny medlem inflyttning välkomstbrev regler tvättstuga grill sopor ventilation brand akut internet tv" },
+    { title: "Stadgar", url: "/stadgar", text: "stadgar regler föreningen förhandsgranska läsa" },
+    { title: "Blanketter", url: "/blanketter", text: "blanketter ansökan medlemskap andrahand uthyrning utträde renovering" },
+    { title: "Om oss", url: "/om-oss", text: "om föreningen fastigheten huset lägenheter styrelsen ordförande vice ordförande kassör sekreterare alexander cecilia milana gula fasaden 1950-talet gård grill" },
+    { title: "Galleri", url: "/galleri", text: "bilder foton galleri" },
+    { title: "Felanmälan", url: "/kontakt#felanmalan", text: "felanmälan fel trasig akut jour vattenläcka stopp avlopp ström bredablick förvaltare ansvar underhåll rörmokare elektriker låssmed" },
+    { title: "Kontakta oss", url: "/kontakt", text: "kontakt kontaktformulär formulär meddelande mejl e-post styrelsen ordförande adress karta felanmälan" },
     { title: "Mina sidor – PHM Digital (logga in)", url: "https://phmdigital.se/", text: "logga in inloggning bankid mina sidor phm digital avi avier förvaltare app", ext: true },
-    { title: "Integritetspolicy", url: "integritetspolicy.html", text: "integritet personuppgifter gdpr kakor cookies" }
+    { title: "Integritetspolicy", url: "/integritetspolicy", text: "integritet personuppgifter gdpr kakor cookies" }
   ]
 };

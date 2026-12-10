@@ -13,6 +13,20 @@
   const strip = (html) => html.replace(/<[^>]+>/g, "");
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  /* ---------- Lokalt test (VS Code Live Server) ----------
+     Länkarna pekar på korta adresser som /kontakt. På riktiga sajten sköter .htaccess
+     det, men Live Server förstår inte .htaccess. Därför läggs .html till på interna
+     länkar när sidan INTE körs på brfglasbruksgatan.se. Påverkar inte den riktiga sajten. */
+  if (!/(^|\.)brfglasbruksgatan\.se$/.test(location.hostname)) {
+    const fixLink = (e) => {
+      const a = e.target.closest && e.target.closest("a[href]");
+      if (!a || a.origin !== location.origin) return;
+      const m = a.pathname.match(/^\/([a-z0-9-]+)$/i);
+      if (m) a.pathname = "/" + m[1] + ".html";
+    };
+    ["pointerdown", "focusin", "click"].forEach((t) => document.addEventListener(t, fixLink, true));
+  }
+
   const icons = {
     download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>'
@@ -39,7 +53,7 @@
   const latest = $("#latest-news");
   if (latest) {
     latest.innerHTML = data.news.slice(0, 3).map((n) => `
-      <a class="news-card reveal" href="nyheter.html#${n.id}">
+      <a class="news-card reveal" href="/nyheter#${n.id}">
         <time datetime="${n.date}">${fmtDate(n.date)}</time>
         <h3>${esc(n.title)}</h3>
         <p>${esc(n.excerpt)}</p>
@@ -141,7 +155,7 @@
   /* ---------- Sök ---------- */
   const index = [
     ...data.pages.map((p) => ({ type: "Sida", title: p.title, url: p.url, text: p.text, snip: "", ext: p.ext })),
-    ...data.news.map((n) => ({ type: "Nyhet · " + fmtDate(n.date), title: n.title, url: "nyheter.html#" + n.id, text: strip(n.body.join(" ")), snip: n.excerpt })),
+    ...data.news.map((n) => ({ type: "Nyhet · " + fmtDate(n.date), title: n.title, url: "/nyheter#" + n.id, text: strip(n.body.join(" ")), snip: n.excerpt })),
     ...data.newcomerDocs.map((d) => ({ type: "Dokument", title: d.title, url: d.file, text: d.desc, snip: d.desc, ext: true })),
     ...data.forms.map((f) => ({ type: "Blankett", title: f.title, url: f.file, text: f.desc + " " + f.tag, snip: f.desc, ext: true })),
     { type: "Dokument", title: "Stadgar", url: "dokument/Stadgar.pdf", text: "stadgar föreningens regler", snip: "Föreningens stadgar som PDF", ext: true }
